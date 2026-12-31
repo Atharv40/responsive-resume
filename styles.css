@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Week 1 · Day 5 Lab — Responsive Resume Page
+   Features: Semantic layout, Flexbox/Grid, WCAG AA contrast, print styling
+   ========================================================================== */
+
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --accent: #0f766e;
+  --accent-text: #ffffff;
+  --pill-bg: #ccfbf1;
+  --pill-text: #115e59;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --accent: #0d9488;
+    --accent-text: #ffffff;
+    --pill-bg: #134e4a;
+    --pill-text: #99f6e4;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:where(a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+.resume-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.identity h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+  line-height: 1.15;
+}
+
+.role {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  opacity: 0.94;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-style: normal;
+  font-size: 0.92rem;
+}
+
+.contact-list a:hover {
+  opacity: 0.85;
+}
+
+/* Mobile-first stacked layout -> 2-column desktop Grid */
+.resume-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 48rem) {
+  .resume-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.main-col,
+.side-col {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+}
+
+section h2 {
+  margin: 0 0 0.85rem;
+  padding-block-end: 0.35rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-block-end: 2px solid var(--accent);
+  color: var(--text);
+}
+
+section p {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+section p:last-child {
+  margin-block-end: 0;
+}
+
+.entry + .entry {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.entry-org {
+  margin: 0.15rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.entry-meta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  color: var(--muted);
+}
+
+li + li {
+  margin-block-start: 0.35rem;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pill-list li {
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+}
+
+.resume-footer {
+  padding: 1rem clamp(1.5rem, 4vw, 2.5rem);
+  border-block-start: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Print optimization */
+@media print {
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .page {
+    border: 0;
+    box-shadow: none;
+    max-inline-size: none;
+    border-radius: 0;
+  }
+
+  .resume-header {
+    background-color: #0f766e;
+    color: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skip-link,
+  .resume-footer {
+    display: none;
+  }
+}
