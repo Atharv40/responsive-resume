@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive semantic HTML5 resume built for the Week 1 Day 5 Lab.">
+  <meta name="color-scheme" content="light dark">
+  <title>Atharv Salunkhe — Responsive Resume</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#resume-content" class="skip-link">Skip to resume content</a>
+
+  <div class="page">
+    <header class="resume-header">
+      <div class="identity">
+        <h1>Atharv Salunkhe</h1>
+        <p class="role">Front-End Web Developer Trainee</p>
+      </div>
+      <address class="contact-list">
+        <a href="mailto:atharvsalunkhe@gmail.com">atharvsalunkhe@gmail.com</a>
+        <a href="https://github.com/Atharv40" target="_blank" rel="noopener noreferrer">github.com/Atharv40</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">linkedin.com/in/your-username</a>
+      </address>
+    </header>
+
+    <main id="resume-content" class="resume-grid">
+      <!-- Primary column -->
+      <div class="main-col">
+        <section id="profile" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Profile</h2>
+          <p>
+            Detail-oriented web developer focused on semantic HTML5, responsive
+            CSS layouts with Flexbox and Grid, and accessible, fast-loading static
+            websites. Comfortable planning wireframes, writing clean maintainable
+            markup, and deploying with Git and GitHub Pages.
+          </p>
+        </section>
+
+        <section id="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience &amp; Training</h2>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>HTML/CSS Developer Trainee</h3>
+              <span class="entry-meta">4-Week Program · 2026</span>
+            </div>
+            <p class="entry-org">Structured Front-End Bootcamp</p>
+            <ul>
+              <li>Built semantic, keyboard-navigable multi-section web pages with proper landmark structure and ARIA hygiene.</li>
+              <li>Implemented mobile-first layouts using CSS Grid, Flexbox, fluid typography, and gap-free media breakpoints.</li>
+              <li>Verified WCAG AA contrast across light and dark color schemes and deployed static builds via GitHub Pages and Netlify.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Student Web Contributor</h3>
+              <span class="entry-meta">2025 – 2026</span>
+            </div>
+            <p class="entry-org">Campus Coding Club</p>
+            <ul>
+              <li>Collaborated with peers to prototype event pages and structured study resources using clean HTML and CSS.</li>
+              <li>Reviewed peer submissions for responsive overflow, heading order, and missing image alternative text.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Selected Projects</h2>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Accessible Developer Portfolio</h3>
+              <span class="entry-meta">HTML5 · CSS3 · JS</span>
+            </div>
+            <p>
+              Capstone website featuring light/dark theming, native popover navigation,
+              scrollspy indicators, bespoke SVG thumbnails, and post-interaction form validation.
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Product Landing Page</h3>
+              <span class="entry-meta">Flexbox · Grid</span>
+            </div>
+            <p>
+              Mobile-first product showcase with sticky navigation, hero CTA banner,
+              three-column feature cards, customer testimonials, and print-clean styling.
+            </p>
+          </article>
+        </section>
+      </div>
+
+      <!-- Secondary sidebar column -->
+      <aside class="side-col" aria-label="Skills, education, and languages">
+        <section id="education" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <article class="entry">
+            <h3>B.S. / B.E. in Computer Science</h3>
+            <p class="entry-org">Your University Name</p>
+            <p class="entry-meta">2023 – 2026</p>
+          </article>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical Skills</h2>
+          <ul class="pill-list" role="list">
+            <li>HTML5</li>
+            <li>Semantic Markup</li>
+            <li>CSS3</li>
+            <li>Flexbox</li>
+            <li>CSS Grid</li>
+            <li>Media Queries</li>
+            <li>Responsive Design</li>
+            <li>WCAG AA A11Y</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </section>
+
+        <section id="soft-skills" aria-labelledby="soft-skills-heading">
+          <h2 id="soft-skills-heading">Core Strengths</h2>
+          <ul>
+            <li>Wireframing &amp; layout planning</li>
+            <li>Clear documentation &amp; comments</li>
+            <li>Cross-device QA &amp; debugging</li>
+            <li>Peer collaboration</li>
+          </ul>
+        </section>
+
+        <section id="languages" aria-labelledby="languages-heading">
+          <h2 id="languages-heading">Languages</h2>
+          <ul>
+            <li>English — Professional</li>
+            <li>Hindi — Fluent</li>
+            <li>Marathi — Native</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="resume-footer">
+      <p>&copy; 2026 Atharv Salunkhe · Print-ready (Ctrl+P) &amp; mobile responsive.</p>
+    </footer>
+  </div>
+</body>
+</html>
